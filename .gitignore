@@ -1,0 +1,22 @@
+# Python cache and bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+
+# Test and report outputs
+.pytest_cache/
+allure-results/
+allure-report/
+*.log
+
+# IDE settings
+.vscode/
+.idea/

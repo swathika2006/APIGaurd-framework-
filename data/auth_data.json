@@ -1,0 +1,23 @@
+{
+  "invalid_credentials": [
+    {
+      "name": "wrong_password",
+      "username": "admin",
+      "password": "wrongpassword"
+    },
+    {
+      "name": "wrong_username",
+      "username": "unknown_user",
+      "password": "password123"
+    },
+    {
+      "name": "empty_credentials",
+      "username": "",
+      "password": ""
+    }
+  ],
+  "invalid_tokens": [
+    "invalid_token_123",
+    "000000000000000"
+  ]
+}

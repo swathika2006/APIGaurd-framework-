@@ -1,0 +1,225 @@
+{
+  "valid_bookings": [
+    {
+      "name": "standard_booking",
+      "payload": {
+        "firstname": "Alice",
+        "lastname": "Johnson",
+        "totalprice": 150,
+        "depositpaid": true,
+        "bookingdates": {
+          "checkin": "2026-06-01",
+          "checkout": "2026-06-05"
+        },
+        "additionalneeds": "Breakfast"
+      }
+    },
+    {
+      "name": "minimal_no_additional_needs",
+      "payload": {
+        "firstname": "Bob",
+        "lastname": "Smith",
+        "totalprice": 220,
+        "depositpaid": false,
+        "bookingdates": {
+          "checkin": "2026-07-10",
+          "checkout": "2026-07-15"
+        }
+      }
+    }
+  ],
+  "updated_booking": {
+    "firstname": "Alice",
+    "lastname": "Williams",
+    "totalprice": 300,
+    "depositpaid": false,
+    "bookingdates": {
+      "checkin": "2026-08-01",
+      "checkout": "2026-08-10"
+    },
+    "additionalneeds": "Late Checkout"
+  },
+  "missing_field_bookings": [
+    {
+      "name": "missing_firstname",
+      "payload": {
+        "lastname": "Doe",
+        "totalprice": 100,
+        "depositpaid": true,
+        "bookingdates": {
+          "checkin": "2026-06-01",
+          "checkout": "2026-06-03"
+        }
+      }
+    },
+    {
+      "name": "missing_lastname",
+      "payload": {
+        "firstname": "John",
+        "totalprice": 100,
+        "depositpaid": true,
+        "bookingdates": {
+          "checkin": "2026-06-01",
+          "checkout": "2026-06-03"
+        }
+      }
+    },
+    {
+      "name": "missing_totalprice",
+      "payload": {
+        "firstname": "John",
+        "lastname": "Doe",
+        "depositpaid": true,
+        "bookingdates": {
+          "checkin": "2026-06-01",
+          "checkout": "2026-06-03"
+        }
+      }
+    },
+    {
+      "name": "missing_bookingdates",
+      "payload": {
+        "firstname": "John",
+        "lastname": "Doe",
+        "totalprice": 100,
+        "depositpaid": true
+      }
+    },
+    {
+      "name": "empty_body",
+      "payload": {}
+    }
+  ],
+  "wrong_type_bookings": [
+    {
+      "name": "firstname_as_integer",
+      "payload": {
+        "firstname": 12345,
+        "lastname": "Doe",
+        "totalprice": 100,
+        "depositpaid": true,
+        "bookingdates": {
+          "checkin": "2026-06-01",
+          "checkout": "2026-06-03"
+        }
+      }
+    },
+    {
+      "name": "totalprice_as_string",
+      "payload": {
+        "firstname": "John",
+        "lastname": "Doe",
+        "totalprice": "free",
+        "depositpaid": true,
+        "bookingdates": {
+          "checkin": "2026-06-01",
+          "checkout": "2026-06-03"
+        }
+      }
+    },
+    {
+      "name": "depositpaid_as_string",
+      "payload": {
+        "firstname": "John",
+        "lastname": "Doe",
+        "totalprice": 100,
+        "depositpaid": "yes",
+        "bookingdates": {
+          "checkin": "2026-06-01",
+          "checkout": "2026-06-03"
+        }
+      }
+    }
+  ],
+  "boundary_bookings": [
+    {
+      "name": "empty_strings_for_names",
+      "payload": {
+        "firstname": "",
+        "lastname": "",
+        "totalprice": 100,
+        "depositpaid": true,
+        "bookingdates": {
+          "checkin": "2026-06-01",
+          "checkout": "2026-06-03"
+        },
+        "additionalneeds": ""
+      },
+      "reason": "API bug: accepts empty firstname and lastname instead of returning 400."
+    },
+    {
+      "name": "very_long_names",
+      "payload": {
+        "firstname": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "lastname": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "totalprice": 100,
+        "depositpaid": true,
+        "bookingdates": {
+          "checkin": "2026-06-01",
+          "checkout": "2026-06-03"
+        }
+      },
+      "reason": "API bug: accepts 255+ character names without length validation."
+    },
+    {
+      "name": "zero_price",
+      "payload": {
+        "firstname": "Zero",
+        "lastname": "Price",
+        "totalprice": 0,
+        "depositpaid": false,
+        "bookingdates": {
+          "checkin": "2026-06-01",
+          "checkout": "2026-06-03"
+        }
+      },
+      "reason": "API bug: accepts zero totalprice instead of rejecting or requiring positive price."
+    },
+    {
+      "name": "negative_price",
+      "payload": {
+        "firstname": "Negative",
+        "lastname": "Price",
+        "totalprice": -50,
+        "depositpaid": true,
+        "bookingdates": {
+          "checkin": "2026-06-01",
+          "checkout": "2026-06-03"
+        }
+      },
+      "reason": "API bug: accepts negative totalprice instead of returning 400."
+    },
+    {
+      "name": "invalid_date_format",
+      "payload": {
+        "firstname": "Bad",
+        "lastname": "Date",
+        "totalprice": 100,
+        "depositpaid": true,
+        "bookingdates": {
+          "checkin": "not-a-date",
+          "checkout": "2026-99-99"
+        }
+      },
+      "reason": "API bug: accepts malformed dates instead of returning 400."
+    },
+    {
+      "name": "checkout_before_checkin",
+      "payload": {
+        "firstname": "Reverse",
+        "lastname": "Dates",
+        "totalprice": 100,
+        "depositpaid": true,
+        "bookingdates": {
+          "checkin": "2026-06-10",
+          "checkout": "2026-06-01"
+        }
+      },
+      "reason": "API bug: accepts checkout date earlier than checkin date instead of returning 400."
+    }
+  ],
+  "nonexistent_ids": [
+    999999999,
+    "does-not-exist"
+  ]
+}
